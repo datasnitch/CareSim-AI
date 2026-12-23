@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSim AI | Virtual Care Training</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-container">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">♡</div>
+            <div>
+                <h2>CareSim AI</h2>
+                <span>Virtual Care Communication Trainer</span>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Safe Simulation Environment
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="intro">
+            <div class="intro-copy">
+                <span class="eyebrow">RESIDENT INTERACTION SIMULATION</span>
+                <h1>Practice compassionate care.</h1>
+                <p>
+                    Build confidence through realistic conversations.
+                    Listen, understand and support each resident with dignity.
+                </p>
+            </div>
+            <div class="intro-decoration">Care begins with listening.</div>
+        </section>
+
+        <section class="simulation-layout">
+
+            <!-- RESIDENT PROFILE -->
+            <aside class="profile-card">
+
+                <div class="resident-photo">
+                    <img
+                        src="{{ url_for('static', filename='images/margaret.jpg') }}"
+                        alt="Portrait of Margaret Wilson"
+                        onerror="this.style.display='none'; this.parentElement.classList.add('photo-fallback');"
+                    >
+                    <span class="photo-fallback-letter">M</span>
+                </div>
+
+                <div class="resident-heading">
+                    <span class="profile-tag">VIRTUAL RESIDENT</span>
+                    <h2>Margaret Wilson</h2>
+                    <p class="age">82 years old <span>·</span> Care home resident</p>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <h3 class="section-label">About Margaret</h3>
+                <p class="profile-description">
+                    Margaret is a friendly older resident who sometimes
+                    experiences mild memory difficulties. Today, she is
+                    reluctant to take a shower.
+                </p>
+
+                <div class="resident-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">♡</span>
+                        <div>
+                            <strong>Memory</strong>
+                            <span>Mild memory difficulties</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">☁</span>
+                        <div>
+                            <strong>Current situation</strong>
+                            <span>Reluctant to shower</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="care-note">
+                    <span class="care-note-icon">✦</span>
+                    <div>
+                        <strong>Your training goal</strong>
+                        <p>
+                            Use empathy, patience and respectful
+                            communication. Always respect Margaret's choices.
+                        </p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- CONVERSATION -->
+            <section class="conversation-card">
+
+                <div class="conversation-header">
+                    <div class="conversation-title">
+                        <div class="conversation-icon">☏</div>
+                        <div>
+                            <h2>Practice with Margaret</h2>
+                            <p>Your conversation starts here. Take your time.</p>
+                        </div>
+                    </div>
+
+                    <div class="header-actions">
+                        <span class="live-label">
+                            <span class="status-dot"></span>
+                            Live simulation
+                        </span>
+
+                        <button
+                            type="button"
+                            id="endSessionButton"
+                            class="end-session-button"
+                        >
+                            End Session
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-area" id="chatArea">
+
+                    <div class="message resident-message">
+                        <div class="message-avatar">M</div>
+                        <div class="message-content">
+                            <span class="sender">Margaret</span>
+                            <p>
+                                Oh, I don't think I want a shower today.
+                                I'm quite comfortable here, thank you.
+                            </p>
+                            <span class="message-time">Opening message</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="conversation-footer">
+
+                    <div class="consent-note">
+                        <span>♡</span>
+                        Remember: Margaret has the right to make her own choices.
+                    </div>
+
+                    <div class="input-area">
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Type your response to Margaret..."
+                            autocomplete="off"
+                            maxlength="1000"
+                            aria-label="Your message to Margaret"
+                        >
+
+                        <button
+                            type="button"
+                            class="mic-button"
+                            id="micButton"
+                            title="Voice input"
+                            aria-label="Start voice input"
+                        >🎙</button>
+
+                        <button
+                            type="button"
+                            class="send-button"
+                            id="sendButton"
+                        >Send</button>
+                    </div>
+
+                    <p class="input-hint">
+                        🎙 Speak naturally or type your response.
+                        You can end the simulation whenever you need to.
+                    </p>
+
+                </div>
+            </section>
+
+        </section>
+
+        <footer class="footer">
+            <span>CareSim AI</span> · Educational simulation · All characters are fictional
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
